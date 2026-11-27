@@ -1,0 +1,66 @@
+@use "./variables.scss" as *;
+@use "sass:color";
+
+// ===== Element Plus 主题覆盖（主题色 #0060a6） =====
+:root {
+  // 主色及混合色阶（与官方 light/dark 规则一致）
+  --el-color-primary: #{$primary};
+  --el-color-primary-dark-2: #{color.mix(black, $primary, 20%)};
+  --el-color-primary-light-3: #{color.mix(#fff, $primary, 70%)};
+  --el-color-primary-light-5: #{color.mix(#fff, $primary, 50%)};
+  --el-color-primary-light-7: #{color.mix(#fff, $primary, 30%)};
+  --el-color-primary-light-8: #{color.mix(#fff, $primary, 20%)};
+  --el-color-primary-light-9: #{color.mix(#fff, $primary, 10%)};
+
+  // 品牌圆角
+  --el-border-radius-base: 6px;
+  --el-border-radius-small: 4px;
+
+  // 字体
+  --el-font-family:
+    "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+}
+
+// 全局按钮去除 hover 变浅 + 外发光
+.el-button:hover,
+.el-button:focus {
+  box-shadow: none;
+  --el-button-hover-bg-color: var(--el-button-bg-color);
+  --el-button-hover-border-color: var(--el-button-border-color);
+  --el-button-hover-text-color: var(--el-button-text-color);
+}
+
+// Dropdown 菜单项 hover 颜色：灰色底 + 蓝色字
+.el-dropdown-menu__item:hover,
+.el-dropdown-menu__item:focus {
+  background-color: #f5f7fa !important;
+  color: var(--el-color-primary) !important;
+}
+
+// ElMessageBox 确认按钮危险色
+.msg-btn-danger {
+  background-color: var(--el-color-danger) !important;
+  border-color: var(--el-color-danger) !important;
+  color: #fff !important;
+
+  &:hover,
+  &:focus {
+    background-color: var(--el-color-danger) !important;
+    border-color: var(--el-color-danger) !important;
+    color: #fff !important;
+  }
+}
+
+// ElMessageBox 确认按钮警告色（橘色）
+.msg-btn-warning {
+  background-color: var(--el-color-warning) !important;
+  border-color: var(--el-color-warning) !important;
+  color: #fff !important;
+
+  &:hover,
+  &:focus {
+    background-color: var(--el-color-warning) !important;
+    border-color: var(--el-color-warning) !important;
+    color: #fff !important;
+  }
+}
